@@ -1,4 +1,6 @@
-# 작업일보 제작명세서 (검토 초안)
+# 작업일보 제작명세서 (보존용 과거 초안 — 적용 금지)
+
+> 이 초안은 2026-12-09 확정된 [WORK_LOG_PRODUCTION_SPEC.md](WORK_LOG_PRODUCTION_SPEC.md)로 대체되었다. 아래 선택지와 수식은 이력 참고용이며 실제 제작에는 적용하지 않는다.
 
 - 버전: draft-0.1 / 2026-12-09
 - 저장소: mscns0604-eng/Document-Creation
