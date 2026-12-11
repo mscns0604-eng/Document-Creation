@@ -1,0 +1,93 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "parent_rules": "../rules.json",
+  "document_type": "speaker_material_approval",
+  "required_inputs": [
+    "site_profile",
+    "order_or_approved_item_list",
+    "manufacturer",
+    "exact_model",
+    "speaker_type",
+    "quantity",
+    "design_reference",
+    "template"
+  ],
+  "grouping": {
+    "request_per_distinct_model": true,
+    "common_manufacturer_documents_once": true
+  },
+  "speaker_fields": [
+    "model",
+    "speaker_type",
+    "rated_power_w",
+    "line_voltage_v",
+    "power_taps_w",
+    "impedance_ohm",
+    "dimensions",
+    "ip_rating_if_outdoor",
+    "certification_status"
+  ],
+  "attachment_order": [
+    "approval_list",
+    "item_requests_and_blank_supervisor_results",
+    "attachment_toc",
+    "business_registration_with_appendices",
+    "factory_registration",
+    "applicable_certificates_if_available",
+    "tax_certificates_if_provided_or_required",
+    "per_model_test_report",
+    "per_model_catalogue_excerpt"
+  ],
+  "catalogue": {
+    "select_relevant_pages_only": true,
+    "include_specs_dimensions_installation_when_available": true,
+    "retain_original_page_content": true,
+    "record_source_page_numbers": true
+  },
+  "checks": [
+    {
+      "id": "SP01",
+      "severity": "block",
+      "check": "exact_model_or_verified_family_coverage"
+    },
+    {
+      "id": "SP02",
+      "severity": "block",
+      "check": "contract_and_applicable_certification_requirements_verified"
+    },
+    {
+      "id": "SP03",
+      "severity": "block",
+      "check": "test_report_issue_number_date_purpose_and_validity_verified"
+    },
+    {
+      "id": "SP04",
+      "severity": "block",
+      "check": "certificate_scope_and_actual_factory_verified_when_required"
+    },
+    {
+      "id": "SP05",
+      "severity": "warning",
+      "check": "factory_registration_current_status_review"
+    },
+    {
+      "id": "SP06",
+      "severity": "block",
+      "check": "tax_certificate_valid_on_submission_if_required"
+    },
+    {
+      "id": "SP07",
+      "severity": "block",
+      "check": "toc_page_ranges_match_pdf_and_no_missing_or_duplicate_pages"
+    }
+  ],
+  "preserve_original_evidence": true,
+  "checkbox_policy": "actual_attachment_presence_only_not_validity",
+  "on_block": "review_draft_only",
+  "privacy": "public_repository_generic_rules_only",
+  "sources": {
+    "manufacturer_sales_documents": "https://www.inter-m.com/product/sales_data.php",
+    "manufacturer_product_downloads": "official_model_detail_page"
+  }
+}
