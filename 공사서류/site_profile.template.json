@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0",
+  "site_id": null,
+  "project_name": null,
+  "client": null,
+  "trade": null,
+  "contract_reference": null,
+  "contract_revision": null,
+  "design_effective_date": null,
+  "site_agent": null,
+  "recipient_roles": {
+    "material_approval": null,
+    "material_inspection": null,
+    "construction_inspection": null
+  },
+  "supervisor_roles": {
+    "responsible": null,
+    "trade": null
+  },
+  "numbering": {
+    "material_approval_request": {
+      "pattern": null,
+      "last_confirmed_number": null
+    },
+    "material_inspection": {
+      "pattern": null,
+      "last_confirmed_number": null
+    },
+    "construction_inspection": {
+      "pattern": null,
+      "last_confirmed_number": null
+    }
+  },
+  "templates": {
+    "material_approval": null,
+    "material_inspection": null,
+    "construction_inspection": null
+  },
+  "registers": {
+    "approval": null,
+    "receipt": null,
+    "construction_inspection": null
+  },
+  "notes": []
+}

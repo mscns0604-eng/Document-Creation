@@ -1,0 +1,185 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "document_type": "construction_inspection",
+  "common_rules": "../common_rules.json",
+  "source_basis": "사용자 제공 CD관 시공검측 요청서, 체크리스트 및 사진대지(비식별화)",
+  "sections": [
+    {
+      "id": "request",
+      "title": "검측요청서",
+      "fields": [
+        "번호",
+        "요청일",
+        "받음",
+        "위치·공종",
+        "검측 부위",
+        "검측 요구일시",
+        "검측 사항",
+        "붙임",
+        "현장대리인"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "검측결과 통보서",
+      "fields": [
+        "번호",
+        "통보일",
+        "받음",
+        "원 요청번호",
+        "실제 검측일",
+        "검측결과",
+        "지시사항",
+        "붙임",
+        "통신건설사업관리기술인",
+        "책임건설사업관리기술인"
+      ],
+      "blank_by_default": true
+    },
+    {
+      "id": "checklist",
+      "title": "검측체크리스트",
+      "fields": [
+        "공종 Code No",
+        "위치 및 부위",
+        "세부 공종",
+        "공사량",
+        "시공자 점검일",
+        "점검자",
+        "감리원 검측일",
+        "검측 감리원"
+      ],
+      "columns": [
+        "검사 항목",
+        "검사 기준",
+        "시공자 1차",
+        "시공자 2차",
+        "감독자 1차",
+        "감독자 2차",
+        "조치사항"
+      ]
+    }
+  ],
+  "required_inputs": [
+    "site_id",
+    "document_number",
+    "request_date",
+    "requested_inspection_datetime",
+    "location",
+    "work_area",
+    "work_type",
+    "inspection_subject",
+    "drawing_or_spec_reference",
+    "checklist"
+  ],
+  "result_codes": {
+    "○": "양호",
+    "△": "보완요망",
+    "×": "재시공"
+  },
+  "measurement": {
+    "criteria_source": "approved_drawing_spec_or_agreed_checklist",
+    "numeric_value_required_when_numeric_criterion": true,
+    "unknown_result": null,
+    "never_default_pass": true
+  },
+  "attachments": [
+    {
+      "id": "contractor_checklist",
+      "required": true
+    },
+    {
+      "id": "construction_drawing",
+      "required": true
+    },
+    {
+      "id": "participant_roster",
+      "required": true
+    },
+    {
+      "id": "photo_sheet",
+      "required_when": "concealed_or_required_by_site",
+      "fields": [
+        "공사명",
+        "사진",
+        "일시",
+        "위치",
+        "내용"
+      ],
+      "sample_slots_per_page": 2
+    }
+  ],
+  "reinspection": {
+    "marker": "(재)",
+    "color": "red",
+    "position": "upper_right",
+    "require_original_request_reference": true,
+    "require_corrective_action": true,
+    "require_worker_roster_per_template": true,
+    "retain_prior_results": true
+  },
+  "checklist_examples": {
+    "cd_conduit_embedded": {
+      "status": "reference_only_verify_against_current_design",
+      "criteria_default": "도면 및 시방서",
+      "items": [
+        "배관 재질 및 규격",
+        "굴곡각도 및 구부림 상태",
+        "관 말단 처리",
+        "슬라브 철근과 배관 고정",
+        "배관 사이 이격거리",
+        "타설비와 간격",
+        "배관 및 박스 접속 상태",
+        "배관 중첩 및 결속 상태",
+        "타설 중 파손·탈락 방지 고정",
+        "박스 위치 및 부착 상태"
+      ]
+    }
+  },
+  "register_fields": [
+    "site_id",
+    "document_number",
+    "original_request_reference",
+    "revision",
+    "location",
+    "work_type",
+    "request_date",
+    "requested_inspection_datetime",
+    "actual_inspection_date",
+    "status",
+    "result_evidence_ref"
+  ],
+  "validation": [
+    {
+      "id": "CI01",
+      "severity": "block",
+      "check": "request_checklist_photos_match_location_and_scope"
+    },
+    {
+      "id": "CI02",
+      "severity": "block",
+      "check": "checklist_criteria_has_current_design_reference"
+    },
+    {
+      "id": "CI03",
+      "severity": "block",
+      "check": "no_assumed_pass_or_fabricated_measurement"
+    },
+    {
+      "id": "CI04",
+      "severity": "block",
+      "check": "required_attachments_present_including_concealed_photos"
+    },
+    {
+      "id": "CI05",
+      "severity": "block",
+      "check": "reinspection_has_original_reference_and_corrective_record_when_applicable"
+    },
+    {
+      "id": "CI06",
+      "severity": "warning",
+      "check": "document_series_year_differs_from_request_year_review_site_policy"
+    }
+  ]
+}

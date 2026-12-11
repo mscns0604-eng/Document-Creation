@@ -1,0 +1,144 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "document_type": "material_approval",
+  "common_rules": "../common_rules.json",
+  "source_basis": "사용자 제공 자재공급원 승인 목록, 개별 요청·결과통보 양식 및 품목별 증빙 종합본(비식별화)",
+  "sections": [
+    {
+      "id": "batch_list",
+      "title": "주요 기자재 공급원 승인 요청서 목록",
+      "columns": [
+        "번호",
+        "문서번호",
+        "품명",
+        "규격",
+        "제조업체",
+        "인증사항",
+        "비고"
+      ]
+    },
+    {
+      "id": "request",
+      "title": "자재 공급원 승인 요청‧결과통보 내용",
+      "fields": [
+        "문서번호",
+        "수신",
+        "공사명",
+        "공종",
+        "품명",
+        "규격",
+        "제조회사명",
+        "KS·녹색제품 유무",
+        "시공자의견",
+        "첨부",
+        "특기사항",
+        "현장대리인",
+        "요청일"
+      ]
+    },
+    {
+      "id": "supervisor_result",
+      "title": "자재승인 검토결과 통보서",
+      "fields": [
+        "문서번호",
+        "수신",
+        "검토의견",
+        "판정",
+        "특기사항",
+        "통신감리",
+        "책임감리원",
+        "통보일"
+      ],
+      "blank_by_default": true
+    }
+  ],
+  "required_inputs": [
+    "site_id",
+    "batch_id",
+    "request_number",
+    "request_date",
+    "item_id",
+    "item_name",
+    "specifications",
+    "manufacturers",
+    "design_requirement_reference"
+  ],
+  "manufacturer_fields": [
+    "manufacturer_name",
+    "model_or_spec",
+    "certification_type",
+    "certificate_reference",
+    "evidence_files"
+  ],
+  "certification_options": [
+    "KS",
+    "비KS",
+    "환경표지",
+    "GR"
+  ],
+  "evidence_order": [
+    "사업자등록증",
+    "공장등록증",
+    "인증서",
+    "시험성적서",
+    "카탈로그"
+  ],
+  "additional_evidence": [
+    "납품실적",
+    "견본",
+    "기타"
+  ],
+  "evidence_policy": "required_by_contract_or_site; checkbox_only_if_actual_matching_attachment",
+  "default_contractor_opinion": "당 현장에 적합하다고 사료됨",
+  "default_opinion_condition": "actual_conformity_confirmed",
+  "result_options": [
+    "적합",
+    "조건부적합",
+    "부적합"
+  ],
+  "approval_register_fields": [
+    "site_id",
+    "item_id",
+    "request_number",
+    "actual_approval_number",
+    "manufacturer",
+    "model_or_spec",
+    "status",
+    "approval_date",
+    "approval_evidence_ref",
+    "conditions"
+  ],
+  "validation": [
+    {
+      "id": "MA01",
+      "severity": "block",
+      "check": "batch_list_matches_item_forms"
+    },
+    {
+      "id": "MA02",
+      "severity": "block",
+      "check": "manufacturer_model_certification_scope_matches_design"
+    },
+    {
+      "id": "MA03",
+      "severity": "block",
+      "check": "checked_evidence_has_matching_file"
+    },
+    {
+      "id": "MA04",
+      "severity": "block",
+      "check": "required_evidence_present"
+    },
+    {
+      "id": "MA05",
+      "severity": "block",
+      "check": "no_fabricated_supervisor_decision"
+    },
+    {
+      "id": "MA06",
+      "severity": "warning",
+      "check": "conditional_approval_requires_conditions_review"
+    }
+  ]
+}

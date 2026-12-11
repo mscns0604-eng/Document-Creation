@@ -1,0 +1,170 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "document_type": "material_inspection",
+  "common_rules": "../common_rules.json",
+  "source_basis": "사용자 제공 반입자재 검수요청서 연속 2건 및 붙임 예시(비식별화)",
+  "sections": [
+    {
+      "id": "request",
+      "title": "반입자재 검수요청서",
+      "fields": [
+        "문서번호",
+        "수신",
+        "공사명",
+        "공종",
+        "품명",
+        "전회누계",
+        "총 누계",
+        "첨부물",
+        "자재공급원 승인번호",
+        "현장대리인",
+        "요청일"
+      ],
+      "columns": [
+        "기·자재명",
+        "규격",
+        "단위",
+        "설계량",
+        "금회반입량",
+        "반입누계",
+        "비고"
+      ]
+    },
+    {
+      "id": "supervisor_result",
+      "title": "반입자재 검수결과 통보",
+      "fields": [
+        "문서번호",
+        "수신",
+        "검토의견",
+        "담당건설사업관리기술자",
+        "책임건설사업관리기술자",
+        "통보일"
+      ],
+      "blank_by_default": true
+    }
+  ],
+  "required_inputs": [
+    "site_id",
+    "document_number",
+    "request_date",
+    "delivery_id",
+    "delivery_evidence_ref",
+    "approval_reference",
+    "contract_revision",
+    "rows"
+  ],
+  "row_fields": [
+    "item_id",
+    "item_name",
+    "specification",
+    "unit",
+    "design_quantity",
+    "prior_receipt_quantity",
+    "current_receipt_quantity",
+    "cumulative_receipt_quantity",
+    "manufacturer_or_model",
+    "remarks"
+  ],
+  "quantity": {
+    "type": "decimal",
+    "group_key": [
+      "site_id",
+      "item_id",
+      "specification",
+      "unit"
+    ],
+    "cumulative_formula": "prior_receipt_quantity + current_receipt_quantity",
+    "first_receipt_prior": 0,
+    "first_receipt_zero_condition": "verified_first_receipt",
+    "prior_missing": null,
+    "negative_current": "block_unless_explicit_linked_adjustment",
+    "rounding": "none_during_calculation",
+    "total": "sum_by_identical_unit_only",
+    "design_overrun": "warn_keep_actual"
+  },
+  "approval_link": {
+    "required": [
+      "actual_approval_number",
+      "approved_item",
+      "approved_specification",
+      "approved_manufacturer_or_model",
+      "approval_status",
+      "evidence_ref"
+    ],
+    "allowed_status": [
+      "approved",
+      "conditionally_approved_with_verified_conditions"
+    ],
+    "do_not_substitute_request_number": true
+  },
+  "attachments": [
+    {
+      "id": "delivery_note",
+      "title": "거래명세서",
+      "required": true
+    },
+    {
+      "id": "photo_sheet",
+      "title": "자재검수 사진대지",
+      "required": true,
+      "fields": [
+        "공사명",
+        "사진",
+        "내용",
+        "검수일"
+      ],
+      "suggested_photo_types": [
+        "반입자재",
+        "제품 식별 또는 인증 표시(해당 시)"
+      ]
+    }
+  ],
+  "register_fields": [
+    "site_id",
+    "document_number",
+    "delivery_id",
+    "row_id",
+    "item_id",
+    "specification",
+    "unit",
+    "received_quantity",
+    "approved_quantity",
+    "inspection_status",
+    "source_ref",
+    "revision"
+  ],
+  "validation": [
+    {
+      "id": "MI01",
+      "severity": "block",
+      "check": "delivery_id_and_rows_not_already_counted"
+    },
+    {
+      "id": "MI02",
+      "severity": "block",
+      "check": "actual_approval_matches_material"
+    },
+    {
+      "id": "MI03",
+      "severity": "block",
+      "check": "prior_balance_matches_confirmed_receipt_register"
+    },
+    {
+      "id": "MI04",
+      "severity": "block",
+      "check": "cumulative_equals_prior_plus_current"
+    },
+    {
+      "id": "MI05",
+      "severity": "warning",
+      "check": "cumulative_exceeds_design_quantity"
+    },
+    {
+      "id": "MI06",
+      "severity": "block",
+      "check": "delivery_note_and_photos_are_actual_and_match"
+    }
+  ]
+}

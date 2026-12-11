@@ -1,0 +1,128 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "scope": "통신공사 현장 서류",
+  "precedence": [
+    "contract_and_approved_site_form",
+    "explicit_user_instruction_without_conflict",
+    "this_ruleset",
+    "reference_examples"
+  ],
+  "required_site_fields": [
+    "site_id",
+    "project_name",
+    "trade",
+    "contract_revision",
+    "contract_reference",
+    "site_agent",
+    "recipient_roles",
+    "numbering"
+  ],
+  "source_trace": {
+    "required": [
+      "source_id",
+      "page_or_cell",
+      "revision_or_date",
+      "field"
+    ],
+    "missing_value": null,
+    "unknown_is_not_zero": true
+  },
+  "document_states": [
+    "draft",
+    "review_required",
+    "ready_for_user_submission",
+    "submitted",
+    "approved",
+    "conditionally_approved",
+    "rejected",
+    "superseded"
+  ],
+  "validation": {
+    "severity": [
+      "block",
+      "warning"
+    ],
+    "block": [
+      "missing_required_input",
+      "unresolved_conflicting_sources",
+      "duplicate_document_number",
+      "fabricated_evidence",
+      "unchecked_required_evidence",
+      "unverified_required_approval_reference",
+      "invalid_quantity",
+      "layout_clipping"
+    ],
+    "warning": [
+      "design_quantity_exceeded",
+      "nonstandard_numbering",
+      "optional_evidence_missing"
+    ],
+    "on_block": "draft_only_with_missing_list",
+    "on_warning": "require_user_review_before_ready",
+    "never_claim_submitted_or_approved_without_evidence": true
+  },
+  "date": {
+    "internal_format": "YYYY-MM-DD",
+    "display": "preserve_template",
+    "infer_from_filename": false,
+    "year_in_number_independent": true,
+    "conflict": "review_required"
+  },
+  "numbering": {
+    "sequence_scope": [
+      "site_id",
+      "document_type",
+      "configured_series"
+    ],
+    "allocate_from_confirmed_register": true,
+    "never_reuse_or_renumber_existing": true,
+    "approval_request_number_distinct_from_actual_approval_number": true
+  },
+  "layout": {
+    "preserve_original": true,
+    "prefer_editable_template": true,
+    "supervisor_fields": "blank_unless_authorized_actual_record",
+    "output": [
+      "editable_when_template_available",
+      "pdf_preview_when_possible",
+      "validation_report"
+    ],
+    "overwrite_original": false
+  },
+  "privacy": {
+    "public_repository": [
+      "generic_rules",
+      "blank_templates",
+      "synthetic_examples"
+    ],
+    "excluded": [
+      "actual_site_profile",
+      "actual_registers",
+      "original_documents",
+      "personal_information",
+      "signatures",
+      "supplier_evidence",
+      "contract_quantities"
+    ]
+  },
+  "automation": {
+    "max_retries": 2,
+    "operation_timeout_seconds": 60,
+    "checkpoint_before_write": true,
+    "stop_on_unexpected_state": true,
+    "emergency_stop": true,
+    "idempotency_key": [
+      "site_id",
+      "document_type",
+      "document_number",
+      "revision"
+    ],
+    "auto_submit": false,
+    "auto_approve": false
+  },
+  "change_control": {
+    "require_user_approval_for_rule_changes": true,
+    "record_version_and_reason": true
+  }
+}
